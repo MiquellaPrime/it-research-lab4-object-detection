@@ -223,3 +223,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Script results
+results/
+
+# Downloaded models and data
+models/
+data/
