@@ -2,7 +2,10 @@
 name = "it-research-lab4-object-detection"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.2",
+    "opencv-python>=4.12,<5",
+]
 
 [dependency-groups]
 dev = [
