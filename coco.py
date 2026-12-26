@@ -53,6 +53,20 @@ def sample_ids(dataset: Dataset, count: int, seed: int) -> list[int]:
     return sorted(pool[:count])
 
 
+def variant_ids(
+    dataset: Dataset,
+    class_ids: tuple[int, ...],
+    min_classes: int,
+    count: int,
+) -> list[int]:
+    found = []
+    for i in dataset.objects:
+        present = classes_of(dataset=dataset, image_id=i)
+        if len(present) >= min_classes and present & set(class_ids):
+            found.append((-len(present), i))
+    return [i for _, i in sorted(found)[:count]]
+
+
 def load_image(file_name: str) -> np.ndarray:
     path = IMAGE_DIR / file_name
     if not path.exists():
